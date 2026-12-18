@@ -29,7 +29,7 @@ export default function Footer() {
     "https://www.google.com/maps/search/?api=1&query=JhIlay+Road,+Laxmi+Nagar,+Niwai,+Tonk,+Rajasthan+304021,+India";
 
   const instagramUrl =
-    "https://www.instagram.com/lakshayfashioncollection?igsi=aTdyNGRxaWkxbjRn";
+    "https://www.instagram.com/lakshay_fashion_collection?jplx=aTdyNGRxaWkxbjRn";
 
   const policies = [
     {

@@ -1,3 +1,5 @@
+
+
 import Image from "next/image";
 import Link from "next/link";
 import { Star } from "lucide-react";
@@ -13,14 +15,26 @@ export default function ProductCard({
 }: ProductCardProps) {
   const primaryImage = product.images[0];
 
+  // Calculate discount percentage
+  const discountPercentage =
+    product.originalPrice &&
+    product.originalPrice > product.price &&
+    product.originalPrice > 0
+      ? Math.round(
+          ((product.originalPrice - product.price) /
+            product.originalPrice) *
+            100
+        )
+      : 0;
+
   return (
     <article
       className="
-        group relative overflow-hidden
+        group relative min-w-0 overflow-hidden
         rounded-[22px]
         border border-black/5
         bg-white/70
-        p-3
+        p-2
         shadow-[0_10px_35px_rgba(15,23,42,0.05)]
         backdrop-blur-xl
         transition-all duration-300
@@ -43,19 +57,44 @@ export default function ProductCard({
           to-gray-100
         "
       >
-        {/* Badge */}
+        {/* Existing Badge */}
         {product.badge && (
           <span
             className="
-              absolute left-3 top-3 z-10
+              absolute left-2 top-2 z-10
+              max-w-[42%] truncate
               rounded-full bg-black
-              px-2.5 py-1
-              text-[10px] font-bold
+              px-2 py-1
+              text-[8px] font-bold
               uppercase tracking-wide
               text-white
+              sm:left-3 sm:top-3
+              sm:max-w-[45%]
+              sm:px-2.5 sm:text-[10px]
             "
           >
             {product.badge}
+          </span>
+        )}
+
+        {/* Discount Badge */}
+        {discountPercentage > 0 && (
+          <span
+            className="
+              absolute right-2 top-2 z-10
+              whitespace-nowrap
+              rounded-md bg-blue-600
+              px-2 py-1
+              text-[9px] font-extrabold
+              tracking-wide
+              text-white
+              shadow-md
+              sm:right-3 sm:top-3
+              sm:px-3 sm:py-1.5
+              sm:text-xs
+            "
+          >
+            {discountPercentage}% OFF
           </span>
         )}
 
@@ -71,7 +110,7 @@ export default function ProductCard({
             "
             className="
               object-contain
-              p-3
+              p-2
               transition-transform
               duration-500
               group-hover:scale-[1.03]
@@ -103,7 +142,7 @@ export default function ProductCard({
       </Link>
 
       {/* Product Information */}
-      <div className="px-1 pt-4">
+      <div className="min-w-0 px-1 pt-3 sm:pt-4">
 
         {/* Product Name */}
         <Link
@@ -113,7 +152,8 @@ export default function ProductCard({
           <h3
             className="
               line-clamp-2
-              text-sm font-semibold
+              break-words
+              text-[13px] font-semibold
               leading-5
               transition-colors
               hover:text-blue-600
@@ -125,13 +165,13 @@ export default function ProductCard({
         </Link>
 
         {/* Rating */}
-        <div className="mt-2 flex items-center gap-1.5">
+        <div className="mt-2 flex min-w-0 items-center gap-1.5">
           <Star
             size={14}
             className={
               product.rating > 0
-                ? "fill-yellow-400 text-yellow-400"
-                : "text-gray-300"
+                ? "shrink-0 fill-yellow-400 text-yellow-400"
+                : "shrink-0 text-gray-300"
             }
           />
 
@@ -149,35 +189,35 @@ export default function ProductCard({
         </div>
 
         {/* Price */}
-        <div className="mt-3 flex items-center gap-2">
-          <span className="text-base font-black">
+        <div className="mt-3 flex min-w-0 flex-wrap items-baseline gap-x-2 gap-y-1">
+          <span className="text-sm font-black sm:text-base">
             ₹{product.price.toLocaleString("en-IN")}
           </span>
 
-          {product.originalPrice && (
-            <span className="text-xs text-gray-400 line-through">
-              ₹{product.originalPrice.toLocaleString("en-IN")}
-            </span>
-          )}
+          {product.originalPrice &&
+            product.originalPrice > product.price && (
+              <span className="text-[10px] text-gray-400 line-through sm:text-xs">
+                ₹{product.originalPrice.toLocaleString("en-IN")}
+              </span>
+            )}
         </div>
 
         {/* View Product */}
         <Link
           href={`/product/${product.slug}`}
           className="
-            mt-4 flex w-full
+            mt-3 flex w-full
             items-center justify-center
+            whitespace-nowrap
             rounded-xl
             border border-black/10
             bg-white/80
-            px-4 py-2.5
-            text-xs font-bold
+            px-2 py-2.5
+            text-[11px] font-bold
             transition-all duration-300
 
-            /* Mobile */
             opacity-100
 
-            /* Desktop */
             md:translate-y-2
             md:opacity-0
             md:group-hover:translate-y-0
@@ -185,6 +225,8 @@ export default function ProductCard({
 
             hover:bg-black
             hover:text-white
+
+            sm:mt-4 sm:px-4 sm:text-xs
           "
         >
           View Product
